@@ -2,6 +2,15 @@
 
 A machine learning project that predicts T-shirt sizes based on body measurements using Random Forest classification.
 
+## 📚 Documentation
+
+**📖 [Documentation Index](DOCS_INDEX.md)** - Complete index of all documentation files
+
+- **[Complete Documentation](DOCUMENTATION.md)** - Comprehensive guide covering how the project works, how it was built, ML concepts, code walkthrough, and learning resources
+- **[Presentation Guide](PRESENTATION_GUIDE.md)** - Step-by-step presentation guide for teaching students about the project
+- **[Quick Reference](QUICK_REFERENCE.md)** - Quick reference guide with commands, code snippets, and troubleshooting tips
+- **[Architecture Diagrams](ARCHITECTURE.md)** - Visual architecture and data flow diagrams
+
 ## 📋 Project Overview
 
 This project uses machine learning to predict the appropriate T-shirt size (XS, S, M, L, XL, XXL) based on:
