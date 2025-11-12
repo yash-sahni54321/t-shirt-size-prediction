@@ -7,9 +7,39 @@ A machine learning project that predicts T-shirt sizes based on body measurement
 **📖 [Documentation Index](DOCS_INDEX.md)** - Complete index of all documentation files
 
 - **[Complete Documentation](DOCUMENTATION.md)** - Comprehensive guide covering how the project works, how it was built, ML concepts, code walkthrough, and learning resources
+- **[Image-Based Guide](IMAGE_BASED_GUIDE.md)** - **NEW!** Complete guide for image-based T-shirt size prediction using deep learning
 - **[Presentation Guide](PRESENTATION_GUIDE.md)** - Step-by-step presentation guide for teaching students about the project
 - **[Quick Reference](QUICK_REFERENCE.md)** - Quick reference guide with commands, code snippets, and troubleshooting tips
 - **[Architecture Diagrams](ARCHITECTURE.md)** - Visual architecture and data flow diagrams
+
+## 🆕 New Feature: Image-Based Prediction
+
+**Now you can predict T-shirt sizes from person images!**
+
+### Quick Start (Image-Based)
+
+```bash
+# 1. Generate image dataset
+python src/image_data_generator.py
+
+# 2. Train image model
+python src/train_image_model.py
+
+# 3. Predict from images
+python src/predict_image.py
+```
+
+### Usage Example
+
+```python
+from src.predict_image import TShirtSizeImagePredictor
+
+predictor = TShirtSizeImagePredictor()
+result = predictor.predict_from_image_path('person_image.jpg', show_image=True)
+print(f"Predicted Size: {result['predicted_size']}")
+```
+
+**See [IMAGE_BASED_GUIDE.md](IMAGE_BASED_GUIDE.md) for complete documentation.**
 
 ## 📋 Project Overview
 
