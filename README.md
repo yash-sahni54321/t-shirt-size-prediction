@@ -25,8 +25,10 @@ python src/image_data_generator.py
 # 2. Train image model
 python src/train_image_model.py
 
-# 3. Predict from images
+# 3. Test the model
 python src/predict_image.py
+# Or test with sample images
+python test_image_model.py
 ```
 
 ### Usage Example
@@ -37,9 +39,11 @@ from src.predict_image import TShirtSizeImagePredictor
 predictor = TShirtSizeImagePredictor()
 result = predictor.predict_from_image_path('person_image.jpg', show_image=True)
 print(f"Predicted Size: {result['predicted_size']}")
+print(f"Confidence: {result['confidence']:.2%}")
 ```
 
 **See [IMAGE_BASED_GUIDE.md](IMAGE_BASED_GUIDE.md) for complete documentation.**
+**See [TESTING_GUIDE.md](TESTING_GUIDE.md) for complete testing guide.**
 
 ## 📋 Project Overview
 
@@ -63,19 +67,34 @@ This project uses machine learning to predict the appropriate T-shirt size (XS, 
 python -m venv venv
 ```
 
-2. **Activate the virtual environment**:
-   - On Windows (PowerShell):
-     ```powershell
-     venv\Scripts\activate
-     ```
-   - On Windows (CMD):
-     ```cmd
-     venv\Scripts\activate.bat
-     ```
-   - On macOS/Linux:
-     ```bash
-     source venv/bin/activate
-     ```
+2. **Activate the virtual environment** (IMPORTANT: Do this before installing packages):
+   
+   **On Windows (PowerShell):**
+   ```powershell
+   venv\Scripts\Activate.ps1
+   ```
+   
+   If you get an execution policy error, run:
+   ```powershell
+   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+   ```
+   
+   **On Windows (CMD):**
+   ```cmd
+   venv\Scripts\activate.bat
+   ```
+   
+   **On macOS/Linux:**
+   ```bash
+   source venv/bin/activate
+   ```
+   
+   **Verify activation**: You should see `(venv)` at the beginning of your prompt:
+   ```
+   (venv) C:\Users\yashs\Projects\T-shirt>
+   ```
+   
+   📖 **See [VENV_SETUP.md](VENV_SETUP.md) for detailed virtual environment setup guide**
 
 3. **Install dependencies**:
 
@@ -132,14 +151,24 @@ This will:
 - Save the trained model to `models/tshirt_size_model.pkl`
 - Generate visualization plots (confusion matrix and feature importance)
 
-### Step 4: Make Predictions
+### Step 4: Test the Model
 
-Test the trained model with predictions:
+**Quick Test:**
 ```bash
 python src/predict.py
 ```
 
-Or use the predictor in your own code:
+**Test with Custom Data:**
+```bash
+python test_csv_model.py
+```
+
+**Test Model Accuracy:**
+```bash
+python test_model_accuracy.py
+```
+
+**Or use the predictor in your own code:**
 ```python
 from src.predict import TShirtSizePredictor
 
@@ -158,6 +187,8 @@ size, probabilities = predictor.predict(
 print(f"Predicted Size: {size}")
 print(f"Probabilities: {probabilities}")
 ```
+
+📖 **See [TESTING_GUIDE.md](TESTING_GUIDE.md) for complete testing documentation**
 
 ## 📁 Project Structure
 
